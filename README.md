@@ -1,2 +1,2 @@
 # ResumeStudio
-Build your Resume with ResumeStudio
+ResumeStudio helps you build you resume with ease.

@@ -1,0 +1,16 @@
+@font-face {
+  font-family: "Geist";
+  src: url("C:/Users/Madhavanand Pathak/Downloads/geist-font-v1.10.0/geist-font/Geist/webfonts/Geist[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+body{
+    background-color: #FCFBF8;
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1{
+    text-align: center;
+}
