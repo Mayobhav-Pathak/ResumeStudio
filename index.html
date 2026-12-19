@@ -1,10 +1,143 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
     <head>
         <title>ResumeStudio</title>
+        <meta name="ResumeStudio" content=" A zero- dependency resume builder featuring live split-screen preview, switchable layouts, theme 
+        customisation, and A4 print stylesheet export">
+        <meta name="Author" content="Mayobhav Pathak">
         <link rel="icon" href="logo.png">
-        <link rel="stylesheet" href="resume.css">
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/layout.css">
     </head>
     <body>
-        <h1>ResumeStudio</h1>
+        
+        <header class="toolbar">
+            <div class="toolbar-brand">
+                <span class="brand-dot"></span>
+                <h1>ResumeStudio</h1>
+            </div>
+
+            <!--Switch Modes-->
+            <div class="toolbar-controls">
+                <div class="control-group">
+                    <label class="control-label">Template</label>
+                    <div class="seg-control">
+                        <button type="button" class="seg-btn active">Classic</button>
+                        <button type="button" class="seg-btn">Modern</button>
+                    </div>
+                </div>
+
+                <!--Accent Colour Switcher-->
+                <div class="control-group">
+                    <label class="control-label">Accent</label>
+                    <div class="color-swatches">
+                        <button type="button" class="swatch active" data-color="#1d4ed8" style="--swatch:#1d4ed8" title="Royal Blue"></button>
+                        <button type="button" class="swatch" data-color="#0f766e" style="--swatch:#0f766e" title="Teal"></button>
+                        <button type="button" class="swatch" data-color="#b45309" style="--swatch:#b45309" title="Amber" fdprocessedid="pwjlq"></button>
+                        <button type="button" class="swatch" data-color="#be123c" style="--swatch:#be123c" title="Crimson" fdprocessedid="xu5p1r"></button>
+                        <button type="button" class="swatch" data-color="#1f2937" style="--swatch:#1f2937" title="Charcoal" fdprocessedid="8xgwn"></button>
+                        <input type="color" id="accent-picker" value="#1d4ed8" title="Custom color" />
+                    </div>
+                </div>
+
+                <!--Print-->
+                <div>
+                    <button type="button" class="btn-primary">Download PDF</button>
+                </div>
+            </div> 
+        </header>
+
+
+        <!--User Information-->
+        <main class="workspace">
+            <section class="editor-panel" data-active-view="editor">
+                <form id="resume" autocomplete="off">
+                    <fieldset class="form-card">
+                        <legend class="form-card-title">Personal Information</legend>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" autocomplete="off" placeholder="Enter Your Name">
+                            </div>
+                            <div class="field"> 
+                                <label for="role">Target Role</label>
+                                <input type="text" id="role" placeholder="Full Stack Developer">
+                            </div>
+                            <div class="field">
+                                <label for="mail">Email</label>
+                                <input type="email" id="mail" placeholder="resume@example.com">
+                            </div>
+                            <div class="field">
+                                <label for="phno">Phone Number</label>
+                                <input type="tel" id="phno" placeholder="+91 88888 88888">
+                            </div>
+                            <div class="field">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" placeholder="New Delhi,India">
+                            </div>
+                            <div class="field">
+                                <label for="portfolio">Portfolio/Website</label>
+                                <input type="url" id="portfolio">
+                            </div>
+                            <div class="field">
+                                <label for="github">Github</label>
+                                <input type="url" id="github" placeholder="https://github.com" pattern="https?://(www\.)?github\.com/.*">
+                            </div>
+                            <div class="field">
+                                <label for="linkedin">LinkedIn</label>
+                                <input type="url" id="linkedin" placeholder="https://linkedin.com/in" pattern="https?://(www\.)?linkedin\.com/in/[a-zA-Z0-9_-]+/?">
+                            </div>
+                            <div class="field field-full">
+                                <legend for="summary">Professional Summary</legend>
+                                <textarea type ="text" id="summary" rows="3" placeholder="2-3 concise sentences highlighting your core strengths,experience, and goals."></textarea>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-card">
+                        <div class="form-card-header">
+                            <legend class="form-card-title">Education</legend>
+                            <button type="button" class=" btn-secondary btn-sm">+ Add Education</button>
+                        </div>
+                        <div class="repeatable"></div>
+                    </fieldset>
+
+                    <fieldset  class="form-card">
+                        <div class="form-card-header">
+                            <legend class="form-card-title">Experience</legend>
+                            <button type="button" class=" btn-secondary btn-sm">+ Add Experience</button>
+                        </div>
+                        <div class="repeatable"></div>
+                    </fieldset>
+
+                    <fieldset  class="form-card">
+                        <div class="form-card-header">
+                            <legend class="form-card-title">Notable Achievements</legend>
+                            <button type="button" class=" btn-secondary btn-sm">+ Add Achievements</button>
+                        </div>
+                        <div class="repeatable"></div>
+                    </fieldset>
+
+                    <fieldset  class="form-card">
+                        <div class="form-card-header">
+                            <legend class="form-card-title">Skills</legend>
+                            <button type="button" class=" btn-secondary btn-sm">+ Add Skills</button>
+                        </div>
+                        <div class="repeatable"></div>
+                    </fieldset>
+                </form> 
+            </section>
+
+            <!--Preview Panel-->
+            <section class="preview" data-active-view="preview">
+                <div class="preview-scroll">
+                    <article
+                    id="resume"
+                    class="resume"
+                    style="--accent-color: #1d4ed8;">
+                    </article>
+                </div>
+            </section>
+        </main>
     </body>
 </html>
