@@ -49,7 +49,7 @@ export function createEmptyState() {
         id: generateId(),
         name: "Resume Studio",
         techStack: "HTML,CSS,JavaScript",
-        link: "https://github.com/Mayobhav-Pathak/ResumeStudio",
+        link: "https://github.com/",
         description:
           "Engineered a zero-dependency resume builder featuring live split-screen preview, switchable layouts, dynamic theme customization, and A4 print stylesheet export.",
       },
