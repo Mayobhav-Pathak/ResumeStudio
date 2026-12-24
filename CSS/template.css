@@ -7,6 +7,8 @@
   color: #111827;
   font-family: var(--sheet-font);
   box-shadow: var(--shadow-sheet);
+  border-radius: 10px;
+  overflow: hidden;
   padding: 16mm 18mm;
   line-height: 1.42;
   font-size: 10pt;
