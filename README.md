@@ -1,4 +1,9 @@
+<div align="center">
+  <img src="logo.png" alt="Project Logo" width=500 height=500 />
+  
 # ResumeStudio -Live A4 Resume Builder
+🔗 **[ResumeStudio](https://mayobhav-pathak.github.io/ResumeStudio/)**
+</div>
 
 A responsive, zero-dependency **Resume Builder** built with **HTML5, CSS3, and JavaScript** for the. Fill out the form on the left, customize the layout and styling in real time, and export a print-ready A4 PDF directly from your browser.
 
