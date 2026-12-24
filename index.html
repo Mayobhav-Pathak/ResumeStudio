@@ -8,6 +8,8 @@
         <link rel="icon" href="logo.png">
         <link rel="stylesheet" href="css/base.css">
         <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/template.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
     </head>
     <body>
         
@@ -20,76 +22,100 @@
             <!--Switch Modes-->
             <div class="toolbar-controls">
                 <div class="control-group">
-                    <label class="control-label">Template</label>
-                    <div class="seg-control">
-                        <button type="button" class="seg-btn active">Classic</button>
-                        <button type="button" class="seg-btn">Modern</button>
+                    <span class="control-label">Template</span>
+                    <div class="segmented-control">
+                        <button type="button" class="seg-btn active" data-template-btn="classic">Classic</button>
+                        <button type="button" class="seg-btn" data-template-btn="modern">Modern</button>
                     </div>
                 </div>
 
                 <!--Accent Colour Switcher-->
                 <div class="control-group">
-                    <label class="control-label">Accent</label>
+                    <label class="control-label" for="accent-picker">Accent</label>
                     <div class="color-swatches">
                         <button type="button" class="swatch active" data-color="#1d4ed8" style="--swatch:#1d4ed8" title="Royal Blue"></button>
                         <button type="button" class="swatch" data-color="#0f766e" style="--swatch:#0f766e" title="Teal"></button>
-                        <button type="button" class="swatch" data-color="#b45309" style="--swatch:#b45309" title="Amber" fdprocessedid="pwjlq"></button>
-                        <button type="button" class="swatch" data-color="#be123c" style="--swatch:#be123c" title="Crimson" fdprocessedid="xu5p1r"></button>
-                        <button type="button" class="swatch" data-color="#1f2937" style="--swatch:#1f2937" title="Charcoal" fdprocessedid="8xgwn"></button>
+                        <button type="button" class="swatch" data-color="#b45309" style="--swatch:#b45309" title="Amber"></button>
+                        <button type="button" class="swatch" data-color="#be123c" style="--swatch:#be123c" title="Crimson"></button>
+                        <button type="button" class="swatch" data-color="#1f2937" style="--swatch:#1f2937" title="Charcoal"></button>
                         <input type="color" id="accent-picker" value="#1d4ed8" title="Custom color" />
                     </div>
                 </div>
 
+                <!--Font Switcher-->
+                <div class="control-group">
+                    <label class="control-label" for="font-select">Font</label>
+                    <select id="font-select" class="toolbar-select" title="Resume font">
+                        <optgroup label="Sans-serif">
+                            <option value="calibri">Calibri</option>
+                            <option value="aptos">Aptos</option>
+                            <option value="arial">Arial</option>
+                            <option value="helvetica">Helvetica</option>
+                            <option value="roboto" selected>Roboto</option>
+                        </optgroup>
+                        <optgroup label="Serif">
+                            <option value="cambria">Cambria</option>
+                            <option value="georgia">Georgia</option>
+                            <option value="garamond">Garamond</option>
+                        </optgroup>
+                    </select>
+                </div>
+
                 <!--Print-->
                 <div>
-                    <button type="button" class="btn-primary">Download PDF</button>
+                    <button type="button" id="print-btn" class="btn-primary">Download PDF</button>
                 </div>
             </div> 
         </header>
 
 
+        <div class="mobile-tabs" role="tablist" aria-label="View Switcher">
+            <button type="button" class="mobile-tab-btn active" data-view-btn="editor" role="tab" aria-selected="true">Editor</button>
+            <button type="button" class="mobile-tab-btn" data-view-btn="preview" role="tab" aria-selected="false">Preview</button>
+        </div>
+
         <!--User Information-->
-        <main class="workspace">
-            <section class="editor-panel" data-active-view="editor">
-                <form id="resume" autocomplete="off">
+        <main class="workspace" data-active-view="editor">
+            <section class="editor-panel">
+                <form id="resume-form" autocomplete="off">
                     <fieldset class="form-card">
                         <legend class="form-card-title">Personal Information</legend>
                         <div class="form-grid">
                             <div class="field">
                                 <label for="name">Full Name</label>
-                                <input type="text" id="name" autocomplete="off" placeholder="Enter Your Name">
+                                <input type="text" id="name" data-personal="name" autocomplete="off" placeholder="Enter Your Name">
                             </div>
                             <div class="field"> 
                                 <label for="role">Target Role</label>
-                                <input type="text" id="role" placeholder="Full Stack Developer">
+                                <input type="text" id="role" data-personal="role" placeholder="Full Stack Developer">
                             </div>
                             <div class="field">
                                 <label for="mail">Email</label>
-                                <input type="email" id="mail" placeholder="resume@example.com">
+                                <input type="email" id="mail" data-personal="mail" placeholder="resume@example.com">
                             </div>
                             <div class="field">
                                 <label for="phno">Phone Number</label>
-                                <input type="tel" id="phno" placeholder="+91 88888 88888">
+                                <input type="tel" id="phno" data-personal="phno" placeholder="+91 88888 88888">
                             </div>
                             <div class="field">
                                 <label for="location">Location</label>
-                                <input type="text" id="location" placeholder="New Delhi,India">
+                                <input type="text" id="location" data-personal="location" placeholder="New Delhi,India">
                             </div>
                             <div class="field">
                                 <label for="portfolio">Portfolio/Website</label>
-                                <input type="url" id="portfolio">
+                                <input type="url" id="portfolio" data-personal="portfolio">
                             </div>
                             <div class="field">
                                 <label for="github">Github</label>
-                                <input type="url" id="github" placeholder="https://github.com" pattern="https?://(www\.)?github\.com/.*">
+                                <input type="url" id="github" data-personal="github" placeholder="https://github.com" pattern="https?://(www\.)?github\.com/.*">
                             </div>
                             <div class="field">
                                 <label for="linkedin">LinkedIn</label>
-                                <input type="url" id="linkedin" placeholder="https://linkedin.com/in" pattern="https?://(www\.)?linkedin\.com/in/[a-zA-Z0-9_-]+/?">
+                                <input type="url" id="linkedin" data-personal="linkedin" placeholder="https://linkedin.com/in" pattern="https?://(www\.)?linkedin\.com/in/[a-zA-Z0-9_-]+/?">
                             </div>
                             <div class="field field-full">
-                                <legend for="summary">Professional Summary</legend>
-                                <textarea type ="text" id="summary" rows="3" placeholder="2-3 concise sentences highlighting your core strengths,experience, and goals."></textarea>
+                                <label for="summary">Professional Summary</label>
+                                <textarea id="summary" data-personal="summary" rows="3" placeholder="2-3 concise sentences highlighting your core strengths,experience, and goals."></textarea>
                             </div>
                         </div>
                     </fieldset>
@@ -97,47 +123,58 @@
                     <fieldset class="form-card">
                         <div class="form-card-header">
                             <legend class="form-card-title">Education</legend>
-                            <button type="button" class=" btn-secondary btn-sm">+ Add Education</button>
+                            <button type="button" class="btn-secondary btn-sm" data-add-section="education">+ Add Education</button>
                         </div>
-                        <div class="repeatable"></div>
+                        <div id="education-list" class="repeatable-list"></div>
                     </fieldset>
 
-                    <fieldset  class="form-card">
+                    <fieldset class="form-card">
                         <div class="form-card-header">
                             <legend class="form-card-title">Experience</legend>
-                            <button type="button" class=" btn-secondary btn-sm">+ Add Experience</button>
+                            <button type="button" class="btn-secondary btn-sm" data-add-section="experience">+ Add Experience</button>
                         </div>
-                        <div class="repeatable"></div>
+                        <div id="experience-list" class="repeatable-list"></div>
                     </fieldset>
 
-                    <fieldset  class="form-card">
+                    <fieldset class="form-card">
                         <div class="form-card-header">
-                            <legend class="form-card-title">Notable Achievements</legend>
-                            <button type="button" class=" btn-secondary btn-sm">+ Add Achievements</button>
+                            <legend class="form-card-title">Projects</legend>
+                            <button type="button" class="btn-secondary btn-sm" data-add-section="projects">+ Add Projects</button>
                         </div>
-                        <div class="repeatable"></div>
+                        <div id="projects-list" class="repeatable-list"></div>
                     </fieldset>
 
-                    <fieldset  class="form-card">
+                    <fieldset class="form-card">
                         <div class="form-card-header">
                             <legend class="form-card-title">Skills</legend>
-                            <button type="button" class=" btn-secondary btn-sm">+ Add Skills</button>
+                            <button type="button" class="btn-secondary btn-sm" data-add-section="skills">+ Add Skills</button>
                         </div>
-                        <div class="repeatable"></div>
+                        <div id="skills-list" class="repeatable-list"></div>
                     </fieldset>
+
+                    <fieldset class="form-card">
+                        <div class="form-card-header">
+                            <legend class="form-card-title">Notable Achievements</legend>
+                            <button type="button" class="btn-secondary btn-sm" data-add-section="achievements">+ Add Achievements</button>
+                        </div>
+                        <div id="achievement-list" class="repeatable-list"></div>
+                    </fieldset>
+
                 </form> 
             </section>
 
             <!--Preview Panel-->
-            <section class="preview" data-active-view="preview">
-                <div class="preview-scroll">
+            <section class="preview-stage">
+                <div class="preview-scroll-wrapper">
                     <article
-                    id="resume"
+                    id="resume-sheet"
                     class="resume"
                     style="--accent-color: #1d4ed8;">
                     </article>
                 </div>
             </section>
         </main>
+
+        <script type="module" src="js/app.js"></script>
     </body>
 </html>
